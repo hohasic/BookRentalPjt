@@ -34,6 +34,22 @@ section {
 	width: 156px;
 }
 
+#section_wrap div.login {
+	width: 1024px;
+	margin: 50px auto;
+	text-align: center;
+}
+
+#section_wrap div.login a {
+	display: inline-block;
+	width: 200px;
+	padding: 10px 0;
+	border-top: 1px solid #e1e1e1;
+	border-bottom: 1px solid #e1e1e1;
+}
+
+
+
 
 
 

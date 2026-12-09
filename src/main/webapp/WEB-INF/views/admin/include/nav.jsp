@@ -7,7 +7,7 @@
 	<div id="nav_wrap">
 		<div class="menu">
 			<ul>
-				<li><a href="#none">로그인</a></li>
+				<li><a href="<c:url value='/admin/member/loginForm'/>">로그인</a></li>
 				<li><a href="<c:url value='/admin/member/createAccountForm'/>">회원가입</a></li>
 				<li><a href="#none">로그아웃</a></li>
 				<li><a href="#none">계정수정</a></li>

@@ -11,6 +11,8 @@
 
 <link href="<c:url value='/resources/css/admin/create_account_form.css' />" rel="stylesheet" type="text/css">
 
+<jsp:include page="../include/create_account_form_js.jsp" />
+
 </head>
 <body>
 
@@ -48,6 +50,10 @@
 					<input type="reset" value="reset">
 					
 				</form>
+			</div>
+			
+			<div class="login">
+				<a href="<c:url value='/admin/member/loginForm'/>">login</a>
 			</div>
 			
 		</div>
