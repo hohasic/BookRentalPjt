@@ -52,6 +52,39 @@ public class AdminMemberController {
 		
 	}
 	
+	/*
+	 * 로그인 양식
+	 */
+	@GetMapping("/loginForm")
+	public String loginForm() {
+		System.out.println(CLASS_NAME.concat("loginForm()"));
+		
+		String nextPage = "admin/member/login_form";
+		
+		return nextPage;
+		
+	}
+	
+	/*
+	 * 로그인 확인
+	 */
+	@PostMapping("/loginConfirm")
+	public String loginConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		String nextPage = "admin/member/login_ok";
+		
+		String a_m_id = adminMemberService.loginConfirm(adminMemberDto);
+		
+		if (a_m_id == null) {
+			nextPage = "admin/member/login_ng";
+			
+		}
+		
+		return nextPage;
+		
+	}
+	
 	
 	
 }
