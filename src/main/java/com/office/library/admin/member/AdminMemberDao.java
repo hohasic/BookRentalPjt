@@ -140,4 +140,68 @@ public class AdminMemberDao {
 		
 	}
 
+	public List<AdminMemberDto> selectAdmins() {
+		System.out.println(CLASS_NAME.concat("selectAdmins()"));
+		
+		String sql = "select * from tbl_admin_member";
+		
+		List<AdminMemberDto> adminMemberDtos = new ArrayList<AdminMemberDto>();
+		
+		try {
+			
+			adminMemberDtos = jdbcTemplate.query(sql, new RowMapper<AdminMemberDto>() {
+
+				@Override
+				public AdminMemberDto mapRow(ResultSet rs, int rowNum) throws SQLException {
+					
+					AdminMemberDto dto = new AdminMemberDto();
+					
+					dto.setA_m_no(rs.getInt("a_m_no"));
+					dto.setA_m_approval(rs.getInt("a_m_approval"));
+					dto.setA_m_id(rs.getString("a_m_id"));
+					dto.setA_m_pw(rs.getString("a_m_pw"));
+					dto.setA_m_name(rs.getString("a_m_name"));
+					dto.setA_m_gender(rs.getString("a_m_gender"));
+					dto.setA_m_part(rs.getString("a_m_part"));
+					dto.setA_m_position(rs.getString("a_m_position"));
+					dto.setA_m_mail(rs.getString("a_m_mail"));
+					dto.setA_m_phone(rs.getString("a_m_phone"));
+					dto.setA_m_reg_date(rs.getString("a_m_reg_date"));
+					dto.setA_m_mod_date(rs.getString("a_m_mod_date"));
+					
+					return dto;
+					
+				}
+				
+			});
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return adminMemberDtos;
+		
+	}
+
+	public int updateAdminApproval(int a_m_no) {
+		System.out.println(CLASS_NAME.concat("updateAdminApproval()"));
+		
+		String sql = "update tbl_admin_member set a_m_approval = 1 where a_m_no = ?";
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, a_m_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return result;
+		
+	}
+
 }

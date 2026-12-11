@@ -1,12 +1,16 @@
 package com.office.library.admin.member;
 
+import java.util.List;
+
 import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/admin/member")
@@ -101,6 +105,35 @@ public class AdminMemberController {
 		String nextPage = "redirect:/admin";
 		
 		session.invalidate();
+		
+		return nextPage;
+		
+	}
+	
+	/*
+	 * 관리자목록
+	 */
+	@GetMapping("/listupAdmin")
+	public String listupAdmin(Model model) {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+		
+		String nextPage = "admin/member/listup_admins";
+		
+		List<AdminMemberDto> adminMemberDtos = adminMemberService.listupAdmin();
+		
+		model.addAttribute("adminMemberDtos", adminMemberDtos);
+		
+		return nextPage;
+		
+	}
+	
+	@GetMapping("/setAdminApproval")
+	public String setAdminApproval(@RequestParam("a_m_no") int a_m_no) {
+		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
+		
+		String nextPage = "redirect:/admin/member/listupAdmin";
+		
+		adminMemberService.setAdminApproval(a_m_no);
 		
 		return nextPage;
 		
