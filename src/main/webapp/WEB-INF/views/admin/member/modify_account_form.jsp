@@ -32,7 +32,9 @@
 					name="modify_account_form" 
 					method="POST">
 					
-					<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" placeholder="INPUT ADMIN ID"> <br>
+					<input type="hidden" name="a_m_no" value="${signInedAdminMemberDto.a_m_no}">
+					
+					<input type="text" name="a_m_id" value="${signInedAdminMemberDto.a_m_id}" readonly disabled placeholder="INPUT ADMIN ID"> <br>
 					<input type="password" name="a_m_pw" value="******" placeholder="INPUT ADMIN PW"> <br>
 					<input type="password" name="a_m_pw_again" placeholder="INPUT ADMIN PW AGAIN"> <br>
 					<input type="text" name="a_m_name" value="${signInedAdminMemberDto.a_m_name}" placeholder="INPUT ADMIN NAME"> <br>
