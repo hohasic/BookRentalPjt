@@ -156,17 +156,13 @@ public class AdminMemberService {
 			if (result > 0) {
 				// 4. 사용자한테 새 비밀번호 메일 발송
 				sendNewPasswordByMail(authenticatedAdminMemberDto.getA_m_mail(), newPassword);
-				
+				return result;
 			}
 			
 			
 		}
 		
-		
-		
-		
-		
-		return 0;
+		return result;
 		
 	}
 	
