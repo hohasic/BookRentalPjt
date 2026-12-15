@@ -36,14 +36,22 @@ public class UploadFileService {
 		
 		try {
 			file.transferTo(saveFile);
+			result = true;
 			
 		} catch (Exception e) {
 			e.printStackTrace();
 			
 		}
 		
-		
-		return "";
+		if (result) {
+			System.out.println(CLASS_NAME.concat("FILE UPLOAD SUCCESS!!"));
+			return uniqueName + fileExtension;
+			
+		} else {
+			System.out.println(CLASS_NAME.concat("FILE UPLOAD FAIL!!"));
+			return null;
+			
+		}
 		
 	}
 	
