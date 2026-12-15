@@ -20,11 +20,11 @@ public class AdminMemberController {
 	final private String CLASS_NAME = "[AdminMemberController] ";
 	
 	// @Autowired
-	final private AdminMemberService adminMemberService;
+	final private IAdminMemberService adminMemberService;
 	
 	@Autowired
-	public AdminMemberController(AdminMemberService adminMemberService) {
-		this.adminMemberService = adminMemberService;
+	public AdminMemberController(IAdminMemberService iAdminMemberService) {
+		this.adminMemberService = iAdminMemberService;
 	}
 	
 	/*

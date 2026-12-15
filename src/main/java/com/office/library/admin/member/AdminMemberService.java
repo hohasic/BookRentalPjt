@@ -14,7 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AdminMemberService {
+public class AdminMemberService implements IAdminMemberService {
 
 	final private String CLASS_NAME = "[AdminMemberService] ";
 	
