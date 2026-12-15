@@ -30,7 +30,8 @@
 				<form 
 					action="<c:url value='/book/admin/registerBookConfirm'/>" 
 					name="register_book_form" 
-					method="POST">
+					method="POST" 
+					enctype="multipart/form-data">
 					
 					<input type="text" name="b_name" placeholder="Input book name"><br>
 					<input type="text" name="b_author" placeholder="Input book author"><br>
