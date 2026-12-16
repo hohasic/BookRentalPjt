@@ -44,10 +44,10 @@ public class BookController {
 	 * 도서 등록 확인
 	 */
 	@PostMapping("/registerBookConfirm")
-	public String registerBookForm(
+	public String registerBookConfirm(
 			BookDto bookDto, 
 			@RequestParam("file") MultipartFile file) {
-		System.out.println(CLASS_NAME.concat("registerBookForm()"));
+		System.out.println(CLASS_NAME.concat("registerBookConfirm()"));
 		
 		String nextPage = "admin/book/register_book_ok";
 		
@@ -58,6 +58,15 @@ public class BookController {
 				bookDto.setB_thumbnail(savedFileName);
 			}
 			
+		}
+		
+		// to Service
+		int result = bookService.registerBookConfirm(bookDto);
+		
+		if (result == BookService.BOOK_ISBN_ALREADY_EXIST 
+				||
+			result == BookService.BOOK_REGISTER_FAIL) {
+			nextPage = "admin/book/register_book_ng";
 		}
 		
 		return nextPage;
