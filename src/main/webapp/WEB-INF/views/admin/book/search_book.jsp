@@ -9,9 +9,7 @@
 
 <jsp:include page="../../include/title.jsp" />
 
-<link href="<c:url value='/resources/css/admin/register_book_form.css' />" rel="stylesheet" type="text/css">
-
-<jsp:include page="../include/register_book_form_js.jsp" />
+<link href="<c:url value='/resources/css/admin/search_book.css' />" rel="stylesheet" type="text/css">
 
 </head>
 <body>
@@ -23,32 +21,48 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>REGISTER BOOK FORM</h3>
+				<h3>BOOK SEARCH RESULT</h3>
 			</div>
 			
-			<div class="register_book_form">
-				<form 
-					action="<c:url value='/book/admin/registerBookConfirm'/>" 
-					name="register_book_form" 
-					method="POST" 
-					enctype="multipart/form-data">
-					
-					<input type="text" name="b_name" placeholder="Input book name"><br>
-					<input type="text" name="b_author" placeholder="Input book author"><br>
-					<input type="text" name="b_publisher" placeholder="Input book publisher"><br>
-					<input type="text" name="b_publish_year" placeholder="Input book publish year"><br>
-					<input type="text" name="b_isbn" placeholder="Input book ISBN"><br>
-					<input type="text" name="b_call_number" placeholder="Input book call number"><br>
-					<select name="b_rental_able">
-						<option value="">SELECT BOOK RENTAL ABLE</option>
-						<option value="0">UNABLE</option>
-						<option value="1">ABLE</option>
-					</select><br>
-					<input type="file" name="file"><br>
-					<input type="button" value="register book" onclick="registerBookForm();">
-					<input type="reset" value="reset">
-					
-				</form>
+			<div class="book_list">
+				<table>
+					<thead>
+						<tr>
+							<th>도서명</th>
+							<th>저자</th>
+							<th>발행처</th>
+							<th>발행연도</th>
+							<th>ISBN</th>
+							<th>청구기호</th>
+							<th>대출가능</th>
+						</tr>
+					</thead>
+					<tbody>
+						<c:forEach var="item" items="${bookDtos}">
+							<tr>
+								<td>
+								<c:url value='/book/admin/bookDetail' var='detail_url'>
+									<c:param name="b_no" value='${item.b_no}'/>
+								</c:url>
+								<a href="${detail_url}">${item.b_name}</a>
+								</td>
+								<td>${item.b_author}</td>
+								<td>${item.b_publisher}</td>
+								<td>${item.b_publish_year}</td>
+								<td>${item.b_isbn}</td>
+								<td>${item.b_call_number}청구기호</td>
+								<td>
+								<c:choose>
+									<c:when test="${item.b_rental_able eq '0'}">대출중</c:when>
+									<c:when test="${item.b_rental_able eq '1'}">대출가능</c:when>
+									<c:otherwise>대출불가</c:otherwise>
+								</c:choose>
+								
+								</td>
+							</tr>
+						</c:forEach>
+					</tbody>
+				</table>
 			</div>
 			
 		</div>
