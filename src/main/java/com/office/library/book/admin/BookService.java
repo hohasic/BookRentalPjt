@@ -1,5 +1,7 @@
 package com.office.library.book.admin;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -48,6 +50,13 @@ public class BookService {
 			return BOOK_ISBN_ALREADY_EXIST;
 			
 		}
+		
+	}
+
+	public List<BookDto> searchBookConfirm(String b_name) {
+		System.out.println(CLASS_NAME.concat("searchBookConfirm()"));
+		
+		return bookDao.selectBooksByBName(b_name);
 		
 	}
 	

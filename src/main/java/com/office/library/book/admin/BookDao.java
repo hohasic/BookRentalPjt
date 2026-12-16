@@ -1,9 +1,12 @@
 package com.office.library.book.admin;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
@@ -86,6 +89,39 @@ public class BookDao {
 		
 		return result;
 		
+	}
+
+	public List<BookDto> selectBooksByBName(String b_name) {
+		System.out.println(CLASS_NAME.concat("selectBooksByBName()"));
+		
+		String sql =  "select * from tbl_book "
+					+ "where b_name like = ? "
+					+ "order by b_no DESC";
+		
+		List<BookDto> bookDtos = null;
+		try {
+			
+			bookDtos = jdbcTemplate.query(sql, new RowMapper<BookDto>() {
+
+				@Override
+				public BookDto mapRow(ResultSet rs, int rowNum) throws SQLException {
+					
+					BookDto bookDto = new BookDto();
+					
+					bookDto.setB_no(rs.getInt("b_no"));
+					
+					
+					return null;
+				}
+				
+			}, "%" + b_name + "%");
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return null;
 	}
 	
 }
