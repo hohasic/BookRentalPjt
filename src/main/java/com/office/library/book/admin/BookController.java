@@ -114,6 +114,54 @@ public class BookController {
 		
 	}
 	
+	/*
+	 * 도서 수정 양식
+	 */
+	@GetMapping("/modifyBookForm")
+	public String modifyBookForm(@RequestParam int b_no, Model model) {
+		System.out.println(CLASS_NAME.concat("modifyBookForm()"));
+		
+		String nextPage = "admin/book/modify_book_form";
+		
+		BookDto bookDto = bookService.modifyBookForm(b_no);
+		
+		model.addAttribute("bookDto", bookDto);
+		
+		return nextPage;
+		
+	}
+	
+	/*
+	 * 도서 수정 확인
+	 */
+	@PostMapping("/modifyBookConfirm")
+	public String modifyBookConfirm(
+			BookDto bookDto,
+			@RequestParam("file") MultipartFile file) {
+		System.out.println(CLASS_NAME.concat("modifyBookConfirm()"));
+		
+		String nextPage = "admin/book/modify_book_ok";
+		
+		// save file
+		if (!file.getOriginalFilename().equals("")) {
+			String savedFileName = uploadFileService.upload(file);
+			if (savedFileName != null) {
+				bookDto.setB_thumbnail(savedFileName);
+			}
+			
+		}
+		
+		// to Service
+		int result = bookService.modifyBookConfirm(bookDto);
+		
+		if (result <= BookService.BOOK_MODIFY_FAIL) {
+			nextPage = "admin/book/modify_book_ng";
+		}
+		
+		return nextPage;
+		
+	}
+	
 	
 	
 	
