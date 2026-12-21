@@ -180,13 +180,29 @@ public class BookController {
 			@RequestParam int b_no) {
 		System.out.println(CLASS_NAME.concat("deleteBookConfirm()"));
 		
-		System.out.println("b_no: " + b_no);
-		
 		String nextPage = "admin/book/delete_book_ok";
 		
 		Object obj = session.getAttribute("signInedAdminMemberID");
 		if (obj == null) 
 			return "redirect:/admin/member/loginForm";
+		
+		int result = bookService.deleteBookConfirm(b_no);
+		if (result <= 0) 
+			nextPage = "admin/book/delete_book_ng";
+		
+		return nextPage;
+		
+	}
+	
+	@GetMapping("/getAllBooks")
+	public String getAllBooks(Model model) {
+		System.out.println(CLASS_NAME.concat("getAllBooks()"));
+		
+		String nextPage = "admin/book/full_list_of_books";
+		
+		List<BookDto> bookDtos = bookService.getAllBooks();
+		
+		model.addAttribute("bookDtos", bookDtos);
 		
 		return nextPage;
 		
