@@ -9,7 +9,7 @@
 
 <jsp:include page="../../include/title.jsp" />
 
-<link href="<c:url value='/resources/css/admin/search_book.css' />" rel="stylesheet" type="text/css">
+<link href="<c:url value='/resources/css/admin/full_list_of_books.css' />" rel="stylesheet" type="text/css">
 
 </head>
 <body>
@@ -21,7 +21,7 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>BOOK SEARCH RESULT</h3>
+				<h3>FULL LIST OF BOOKS</h3>
 			</div>
 			
 			<div class="book_list">

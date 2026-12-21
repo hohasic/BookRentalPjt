@@ -256,9 +256,19 @@ public class BookDao {
 		String sql =  "select * from tbl_book "
 					+ "order by b_reg_date desc";
 		
+		List<BookDto> bookDtos = new ArrayList<BookDto>();
 		
+		try {
+			RowMapper<BookDto> rowMapper = BeanPropertyRowMapper.newInstance(BookDto.class);
+			bookDtos = jdbcTemplate.query(sql, rowMapper);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
 		
-		return null;
+		return bookDtos;
+		
 	}
 	
 }
