@@ -8,4 +8,6 @@ public interface UserMemberService {
 	
 	int createAccountConfirm(UserMemberDto userMemberDto);
 
+	String loginConfirm(UserMemberDto userMemberDto);
+
 }

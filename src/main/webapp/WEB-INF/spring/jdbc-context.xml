@@ -12,6 +12,8 @@
        		destroy-method="close">
        
        		<!-- MySQL 연결 정보 -->
+       		<!-- Local for Windows -->
+       		<!--  
        		<property 
        			name="driverClassName" 
        			value="com.mysql.cj.jdbc.Driver" />
@@ -24,7 +26,22 @@
        		<property 
        			name="password" 
        			value="1234" />
-       			
+       		-->
+       		
+       		<!-- Remote for Ubuntu -->
+       		<property 
+       			name="driverClassName" 
+       			value="com.mysql.cj.jdbc.Driver" />
+       		<property 
+       			name="jdbcUrl" 
+       			value="jdbc:mysql://192.168.56.101:3306/db_library?serverTimezone=Asia/Seoul" />
+       		<property 
+       			name="username" 
+       			value="root" />
+       		<property 
+       			name="password" 
+       			value="1234" />
+       		
        		<!-- Connection pool 설정 -->
        		<!-- maximumPoolSize : 최대 커넥션 개수 -->
        		<property 
