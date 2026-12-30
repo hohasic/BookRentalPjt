@@ -1,7 +1,5 @@
 package com.office.library.book.admin;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,6 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import com.office.library.book.BookDto;
 
+//@Repository("admin.BookDao")
 @Repository
 public class BookDao {
 
