@@ -30,5 +30,17 @@ public class BookService {
 		return bookDao.selectBookByBNo(b_no);
 		
 	}
+
+	public int rentalBookConfirm(int b_no, int u_m_no) {
+		System.out.println(CLASS_NAME.concat("rentalBookConfirm()"));
+		
+		// 1. tbl_rental_book : insert
+		int result = bookDao.insertRentalBook(b_no, u_m_no);
+		
+		// 2. tbl_book : update b_rental_able => 0
+		
+		return 0;
+		
+	}
 	
 }

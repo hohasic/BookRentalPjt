@@ -83,6 +83,17 @@ public class UserMemberServiceImpl implements UserMemberService {
 		}
 		
 	}
+
+	@Override
+	public int getUserMemberNo(String u_m_id) {
+		System.out.println(CLASS_NAME.concat("getUserMemberNo()"));
+		
+		UserMemberDto selectedUserMemberDto =
+				userMemberDao.selectUserByUMId(u_m_id);
+		
+		return selectedUserMemberDto.getU_m_no();
+		
+	}
 	
 }
 
