@@ -38,8 +38,10 @@ public class BookService {
 		int result = bookDao.insertRentalBook(b_no, u_m_no);
 		
 		// 2. tbl_book : update b_rental_able => 0
-		
-		return 0;
+		if (result > 0) 
+			result = bookDao.updateBookRentalAble(b_no);
+
+		return result;
 		
 	}
 	

@@ -70,13 +70,35 @@ public class BookDao {
 	public int insertRentalBook(int b_no, int u_m_no) {
 		System.out.println(CLASS_NAME.concat("insertRentalBook()"));
 		
-		String sql = "";
+		String sql = "insert into tbl_rental_book(b_no, u_m_no) values(?, ?)";
 		
 		int result = -1;
 		
 		try {
 			
-			result = jdbcTemplate.update(null);
+			result = jdbcTemplate.update(sql, b_no, u_m_no);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		}
+		
+		return result;
+		
+	}
+
+	public int updateBookRentalAble(int b_no) {
+		System.out.println(CLASS_NAME.concat("updateBookRentalAble()"));
+		
+		String sql =  "update tbl_book "
+					+ "set b_rental_able = 0 "
+					+ "where b_no = ?";
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, b_no);
 			
 		} catch (Exception e) {
 			e.printStackTrace();

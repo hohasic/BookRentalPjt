@@ -102,6 +102,18 @@ public class UserMemberController {
 	/*
 	 * 회원 로그 아웃 확인
 	 */
+	@GetMapping("/logoutConfirm")
+	public String logoutConfirm(HttpSession session) {
+		System.out.println(CLASS_NAME.concat("logoutConfirm()"));
+		
+		String nextPage = "redirect:/";
+		
+		// session.invalidate();
+		session.removeAttribute("signInedUserMemberID");
+		
+		return nextPage;
+		
+	}
 	
 	/*
 	 * 비밀번호 찾기 양식
